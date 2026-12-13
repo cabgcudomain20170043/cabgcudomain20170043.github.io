@@ -490,6 +490,9 @@
         /* Section labels: "• Title" with an orange dot */
         .eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; color: #fff; gap: 10px; }
         .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+        .hero-logo { height: clamp(72px, 9vw, 112px); width: auto; margin: 0 auto 22px; filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.08)); }
+        .hero-logo.fade-in { animation: wordIn 1s var(--ease) forwards, logoFloat 6s ease-in-out 1.2s infinite; }
+        @keyframes logoFloat { 50% { transform: translateY(-8px); } }
         .hero h1 { margin: 0 auto 18px; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; max-width: 14ch; }
         .serif, .hero h1 .serif {
             font-family: var(--sans); font-style: normal; font-size: inherit; letter-spacing: inherit; font-weight: inherit;
@@ -670,6 +673,7 @@
             </video>
             <div class="orbs" id="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
             <div class="wrap">
+                <img class="hero-logo fade-in" src="https://i.imgur.com/p2qZOL5.png" alt="CAB logo">
                 <h1 class="split">Canyon Activities <span class="serif">Board</span></h1>
                 <p class="lead fade-in" style="--d:600ms" id="heroBio">Student-run events, markets and moments that make GCU feel like home. Find out what's happening and get involved.</p>
                 <div class="hero-actions fade-in" style="--d:800ms">
