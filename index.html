@@ -34,8 +34,8 @@
             --line-strong: rgba(255, 255, 255, 0.22);
             --glass: rgba(18, 18, 22, 0.55);
             --glass-strong: rgba(14, 14, 18, 0.78);
-            --accent: #8b5cf6;
-            --accent-2: #2563eb;
+            --accent: #a991cb;
+            --accent-2: #a991cb;
             --radius: 24px;
             --wrap: 1180px;
             --serif: "Instrument Serif", Georgia, serif;
@@ -72,8 +72,8 @@
         .backdrop::after {
             content: ''; position: absolute; inset: 0;
             background:
-                radial-gradient(60% 50% at 80% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
-                radial-gradient(50% 40% at 0% 60%, rgba(37, 99, 235, 0.12), transparent 70%),
+                radial-gradient(60% 50% at 80% 0%, rgba(169, 145, 203, 0.16), transparent 70%),
+                radial-gradient(50% 40% at 0% 60%, rgba(169, 145, 203, 0.12), transparent 70%),
                 rgba(5, 5, 7, 0.82);
         }
 
@@ -158,7 +158,7 @@
             display: inline-flex; align-items: center; gap: 8px;
             font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
         }
-        .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; }
+        .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #a991cb; box-shadow: 0 0 12px #a991cb; }
         .hero h1 {
             margin: 14px 0 18px; font-size: clamp(44px, 8.4vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em;
             max-width: 13ch;
@@ -212,7 +212,7 @@
             transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
         }
         .event-card:hover { transform: translateY(-4px); border-color: var(--line-strong); background: rgba(24, 24, 30, 0.62); }
-        .event-card.featured { grid-column: span 2; background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(37, 99, 235, 0.08) 60%, rgba(18, 18, 22, 0.55)); }
+        .event-card.featured { grid-column: span 2; background: linear-gradient(135deg, rgba(169, 145, 203, 0.16), rgba(169, 145, 203, 0.08) 60%, rgba(18, 18, 22, 0.55)); }
         .event-top { display: flex; align-items: center; gap: 14px; }
         .date-badge {
             width: 62px; height: 62px; border-radius: 18px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -221,7 +221,7 @@
         .date-badge small { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-2); }
         .date-badge b { font-size: 24px; font-weight: 800; line-height: 1.05; }
         .event-when { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-        .pill-soon { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 10px; background: rgba(74, 222, 128, 0.12); color: #4ade80; letter-spacing: 0.08em; }
+        .pill-soon { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 10px; background: rgba(169, 145, 203, 0.12); color: #a991cb; letter-spacing: 0.08em; }
         .event-card h3 { margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
         .event-card.featured h3 { font-size: clamp(24px, 3vw, 34px); }
         .event-info { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
@@ -325,12 +325,12 @@
 
         .survey-band {
             padding: clamp(36px, 6vw, 80px); text-align: center; border-radius: 32px; position: relative; overflow: hidden;
-            background: linear-gradient(160deg, rgba(37, 99, 235, 0.18), rgba(139, 92, 246, 0.14) 50%, rgba(18, 18, 22, 0.6));
+            background: linear-gradient(160deg, rgba(169, 145, 203, 0.18), rgba(169, 145, 203, 0.14) 50%, rgba(18, 18, 22, 0.6));
         }
         .survey-band h2 { margin: 12px auto 16px; font-size: clamp(36px, 6vw, 76px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; max-width: 14ch; }
         .survey-band p { margin: 0 auto 30px; color: var(--ink-2); max-width: 520px; line-height: 1.6; }
-        .stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; color: #fbbf24; }
-        .stars [data-lucide] { width: 22px; height: 22px; fill: #fbbf24; }
+        .stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; color: #a991cb; }
+        .stars [data-lucide] { width: 22px; height: 22px; fill: #a991cb; }
 
         /* ── CONNECT ── */
         .connect { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -432,16 +432,16 @@
             --line-strong: rgba(255, 255, 255, 0.16);
             --glass: rgba(20, 20, 20, 0.72);
             --card: rgb(14, 14, 14);
-            --orange: rgb(255, 108, 10);
+            --orange: #a991cb;
             --radius: 28px;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
         body { letter-spacing: -0.01em; }
-        ::selection { background: rgba(255, 108, 10, 0.35); }
+        ::selection { background: rgba(169, 145, 203, 0.35); }
 
         /* Backdrop: black, no photo */
         .backdrop { background: #000; }
-        .backdrop::after { background: radial-gradient(40% 30% at 50% 0%, rgba(120, 70, 255, 0.10), transparent 70%), #000; }
+        .backdrop::after { background: radial-gradient(40% 30% at 50% 0%, rgba(169, 145, 203, 0.10), transparent 70%), #000; }
         .grain {
             position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: 0.05;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -534,14 +534,14 @@
         .event-card:hover { background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 50%), var(--card); }
         .event-card.featured {
             background:
-                radial-gradient(60% 80% at 100% 100%, rgba(255, 108, 10, 0.20), transparent 60%),
-                radial-gradient(60% 80% at 0% 0%, rgba(109, 59, 255, 0.22), transparent 60%),
+                radial-gradient(60% 80% at 100% 100%, rgba(169, 145, 203, 0.20), transparent 60%),
+                radial-gradient(60% 80% at 0% 0%, rgba(169, 145, 203, 0.22), transparent 60%),
                 var(--card);
         }
         .event-card h3, .explore-card h3, .connect-social h3, .state-box h3 { font-weight: 500; letter-spacing: -0.03em; }
         .date-badge, .mini-date, .link-card .ico, .explore-card .icon-wrap { background: rgba(255, 255, 255, 0.04); border-color: var(--line-strong); }
         .chip-btn { border-radius: 999px; background: rgba(255, 255, 255, 0.04); padding: 8px 14px; font-weight: 500; }
-        .pill-soon { background: rgba(255, 108, 10, 0.14); color: var(--orange); }
+        .pill-soon { background: rgba(169, 145, 203, 0.14); color: var(--orange); }
         .link-card { border-radius: 22px; }
         .link-card .t { font-weight: 500; }
         .link-card:hover { background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 50%), var(--card); border-color: var(--line-strong); }
@@ -558,8 +558,8 @@
         .band { border-radius: 36px; }
         .band.glass {
             background:
-                radial-gradient(60% 70% at 100% 50%, rgba(109, 59, 255, 0.18), transparent 60%),
-                radial-gradient(50% 60% at 0% 100%, rgba(16, 185, 129, 0.12), transparent 60%),
+                radial-gradient(60% 70% at 100% 50%, rgba(169, 145, 203, 0.18), transparent 60%),
+                radial-gradient(50% 60% at 0% 100%, rgba(169, 145, 203, 0.12), transparent 60%),
                 var(--card);
         }
         .band-copy h2, .survey-band h2 { font-weight: 500; letter-spacing: -0.04em; }
@@ -567,20 +567,20 @@
         .band-art::before { background: none; }
         .band-art::after {
             content: ''; position: absolute; width: 60%; aspect-ratio: 1; left: 20%; top: 50%; margin-top: -30%; border-radius: 50%;
-            background: conic-gradient(from 0deg, #6d3bff, #0099ff, #10b981, #ff6c0a, #6d3bff); filter: blur(60px); opacity: 0.45;
+            background: #a991cb; filter: blur(60px); opacity: 0.45;
             animation: spin 14s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         .band-art img { z-index: 1; animation: bob 6s ease-in-out infinite; }
         @keyframes bob { 50% { transform: translate(-50%, calc(-50% - 12px)); } }
-        .steps .n { background: rgba(255, 108, 10, 0.12); border-color: rgba(255, 108, 10, 0.4); color: var(--orange); }
+        .steps .n { background: rgba(169, 145, 203, 0.12); border-color: rgba(169, 145, 203, 0.4); color: var(--orange); }
 
         /* Big rounded CTA, like the Athos closing card */
         .survey-band {
             border-radius: 220px / 140px; padding: clamp(48px, 7vw, 96px) clamp(24px, 6vw, 80px);
             background:
-                radial-gradient(80% 120% at 50% 120%, rgba(0, 153, 255, 0.35), transparent 60%),
-                linear-gradient(180deg, rgb(44, 62, 80), rgb(30, 44, 58));
+                radial-gradient(80% 120% at 50% 120%, rgba(169, 145, 203, 0.35), transparent 60%),
+                linear-gradient(180deg, rgb(46, 38, 62), rgb(28, 22, 40));
             border-color: rgba(255, 255, 255, 0.1);
         }
         .survey-band .eyebrow { justify-content: center; }
@@ -603,7 +603,7 @@
         .reveal.in.link-card:hover { transform: translateY(-3px); transition-delay: 0ms; }
 
         /* Scroll progress bar */
-        .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #6d3bff, #0099ff, #10b981, #ff6c0a); }
+        .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: #a991cb; }
 
         @media (max-width: 760px) {
             .nav.scrolled .wrap { padding: 6px 6px 6px 14px; margin: 0 10px; width: auto; }
@@ -751,7 +751,7 @@
                 </div>
                 <div class="explore-grid">
                     <a href="/calendar/" class="glass explore-card reveal">
-                        <div class="glow" style="background:#2563eb"></div>
+                        <div class="glow" style="background:#a991cb"></div>
                         <span class="num">01</span>
                         <div class="icon-wrap"><i data-lucide="calendar-days"></i></div>
                         <h3>Events Calendar</h3>
@@ -759,7 +759,7 @@
                         <span class="go">Browse events <i data-lucide="arrow-right"></i></span>
                     </a>
                     <a href="/studentmarkets/" class="glass explore-card reveal">
-                        <div class="glow" style="background:#8b5cf6"></div>
+                        <div class="glow" style="background:#a991cb"></div>
                         <span class="num">02</span>
                         <div class="icon-wrap"><i data-lucide="store"></i></div>
                         <h3>Student Market</h3>
@@ -767,7 +767,7 @@
                         <span class="go">Apply as a vendor <i data-lucide="arrow-right"></i></span>
                     </a>
                     <a href="/survey/" class="glass explore-card reveal">
-                        <div class="glow" style="background:#f59e0b"></div>
+                        <div class="glow" style="background:#a991cb"></div>
                         <span class="num">03</span>
                         <div class="icon-wrap"><i data-lucide="message-square-heart"></i></div>
                         <h3>Event Survey</h3>
