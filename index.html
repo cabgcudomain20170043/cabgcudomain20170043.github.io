@@ -490,11 +490,7 @@
         /* Section labels: "• Title" with an orange dot */
         .eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; color: #fff; gap: 10px; }
         .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
-        .hero .eyebrow { padding: 7px 14px 7px 10px; border-radius: 999px; font-size: 12px; background: #fff; color: #000; box-shadow: 0 8px 30px rgba(255, 255, 255, 0.12); }
-        .hero .eyebrow::before { display: none; }
-        .eyebrow .dot { background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); animation: pulse 2s infinite; }
-        @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-        .hero h1 { margin: 26px auto 18px; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; max-width: 14ch; }
+        .hero h1 { margin: 0 auto 18px; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; max-width: 14ch; }
         .serif, .hero h1 .serif {
             font-family: var(--sans); font-style: normal; font-size: inherit; letter-spacing: inherit; font-weight: inherit;
             background: linear-gradient(90deg, #8a8a90, #fff 40%, #8a8a90 80%); background-size: 200% 100%;
@@ -515,22 +511,6 @@
         @keyframes wordIn { to { opacity: 1; filter: blur(0); transform: none; } }
         .fade-in { opacity: 0; filter: blur(8px); transform: translateY(16px); animation: wordIn 1s var(--ease) forwards; animation-delay: var(--d, 0ms); }
 
-        /* ── MARQUEE strip ── */
-        .marquee {
-            position: relative; overflow: hidden; padding: 18px 0; margin-top: -40px;
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-        }
-        .marquee-track { display: flex; gap: 12px; width: max-content; animation: marquee 40s linear infinite; }
-        .marquee:hover .marquee-track { animation-play-state: paused; }
-        .marquee-item {
-            display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 20px; white-space: nowrap;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)); border: 1px solid var(--line);
-            color: rgb(238, 238, 238); font-size: 15px; font-weight: 500; transition: border-color 0.3s, transform 0.4s var(--ease);
-        }
-        .marquee-item:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-        .marquee-item span { font-size: 20px; }
-        @keyframes marquee { to { transform: translateX(-50%); } }
 
         /* ── SECTIONS ── */
         section.block { padding: 110px 0; }
@@ -634,7 +614,6 @@
         @media (max-width: 760px) {
             .nav.scrolled .wrap { padding: 6px 6px 6px 14px; margin: 0 10px; width: auto; }
             .survey-band { border-radius: 40px; }
-            .marquee { margin-top: -20px; }
             .hero .wrap { padding-bottom: 90px; }
             .orb.o1, .orb.o2 { width: 90vw; height: 90vw; }
             .orb.o3, .orb.o4 { width: 75vw; height: 75vw; }
@@ -691,7 +670,6 @@
             </video>
             <div class="orbs" id="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
             <div class="wrap">
-                <div class="eyebrow fade-in"><span class="dot"></span> Grand Canyon University</div>
                 <h1 class="split">Canyon Activities <span class="serif">Board</span></h1>
                 <p class="lead fade-in" style="--d:600ms" id="heroBio">Student-run events, markets and moments that make GCU feel like home. Find out what's happening and get involved.</p>
                 <div class="hero-actions fade-in" style="--d:800ms">
@@ -712,19 +690,6 @@
             <div class="scroll-hint" aria-hidden="true">Scroll</div>
         </section>
 
-        <!-- MARQUEE -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span class="marquee-item"><span>🎉</span>Campus Events</span>
-                <span class="marquee-item"><span>🛍️</span>Student Market</span>
-                <span class="marquee-item"><span>🎬</span>Movie Nights</span>
-                <span class="marquee-item"><span>🎤</span>Live Music</span>
-                <span class="marquee-item"><span>🎨</span>Makers &amp; Artists</span>
-                <span class="marquee-item"><span>🏆</span>Giveaways</span>
-                <span class="marquee-item"><span>⭐</span>Event Feedback</span>
-                <span class="marquee-item"><span>💜</span>Lopes Together</span>
-            </div>
-        </div>
 
         <!-- QUICK LINKS -->
         <section class="block links-block" id="links">
@@ -1349,9 +1314,6 @@
         (function () {
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // Duplicate marquee items for a seamless loop
-            const track = document.querySelector('.marquee-track');
-            if (track) track.innerHTML += track.innerHTML;
 
             // Split the hero title into words for a staggered blur-in
             document.querySelectorAll('.split').forEach(el => {
@@ -1386,7 +1348,7 @@
             }
 
             // Cursor spotlight on cards
-            const SPOT = '.glass, .link-card, .marquee-item';
+            const SPOT = '.glass, .link-card';
             function spotlight() { document.querySelectorAll(SPOT + ':not(.spot)').forEach(el => el.classList.add('spot')); }
             document.addEventListener('pointermove', e => {
                 const el = e.target.closest && e.target.closest('.spot');
