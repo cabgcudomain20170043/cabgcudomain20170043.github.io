@@ -9,6 +9,22 @@
     <link rel="icon" type="image/png" href="https://i.imgur.com/wR5HGeC.png">
     <link rel="apple-touch-icon" href="https://i.imgur.com/wR5HGeC.png">
 
+    <!-- New Year look, decided once per page load on Arizona time: Dec 26 through Jan 15
+         (fireworks, night-sky and gold theme, countdown).
+         To preview out of season, add ?season=newyear or ?season=none to the URL.
+         Same dates and look as the Student Market page; keep the two in step. -->
+    <script>
+        window.CAB_SEASON = (function () {
+            const [y, m, d] = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Phoenix' }).split('-').map(Number);
+            let name = (m === 12 && d >= 26) || (m === 1 && d <= 15) ? 'newyear' : 'none';
+            const preview = new URLSearchParams(location.search).get('season');
+            if (['newyear', 'none'].includes(preview)) name = preview;
+            document.documentElement.classList.add('season-' + name);
+            // The year being celebrated: this one in January, otherwise the one coming up
+            return { name, year: m === 1 ? y : y + 1 };
+        })();
+    </script>
+
     <!-- Supabase JS Client (same project the portal admin and calendar read from) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 
@@ -614,6 +630,58 @@
             *, *::before, *::after { animation: none !important; }
             .split .w, .fade-in, .reveal { opacity: 1 !important; filter: none !important; transform: none !important; }
         }
+
+        /* ═══════════════════════════════════════════════════════════
+           NEW YEAR THEME
+           Only applies while <html> has .season-newyear (Dec 26 – Jan 15)
+           ═══════════════════════════════════════════════════════════ */
+        .ny-greeting, .ny-year { display: none; }
+        .season-newyear { --bg: #010107; --card: rgb(13, 10, 24); --orange: #f0b94a; }
+        .season-newyear body { background: transparent; }    /* otherwise it covers the sky */
+        .season-newyear .backdrop {
+            background-color: #010107;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 27% 42%, rgba(255,236,190,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 44% 11%, rgba(255,236,190,0.8), transparent),
+                radial-gradient(1px 1px at 61% 30%, rgba(255,255,255,0.8), transparent),
+                linear-gradient(180deg, #010107 0%, #070418 40%, #1c0d3a 78%, #42204a 100%);
+            background-size: 340px 300px, 270px 330px, 410px 360px, 310px 280px, 100% 100%;
+            background-position: 0 0; background-repeat: repeat;
+        }
+        .season-newyear .backdrop::after { display: none; }
+        .season-newyear .hero video { opacity: 0.4; }
+        .season-newyear .hero::after { background: none; }
+
+        .ny-gold-text, .season-newyear .serif, .season-newyear .hero h1.split .serif {
+            background: linear-gradient(100deg, #f7d77e 0%, #fff6d8 45%, #f0b94a 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .season-newyear .ny-greeting { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; margin-bottom: 10px; }
+        .ny-heading { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+        .ny-chip {
+            display: inline-flex; align-items: center; white-space: nowrap; padding: 6px 13px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums;
+            color: #fbe3a1; background: rgba(240, 185, 74, 0.12); border: 1px solid rgba(240, 185, 74, 0.4);
+        }
+        /* The year in giant, faint numerals behind the hero text */
+        .season-newyear .ny-year {
+            display: flex; align-items: center; justify-content: center; position: absolute; inset: 0; z-index: -1;
+            pointer-events: none; opacity: 0.13;
+        }
+        .ny-year span { font-size: min(38vw, 86vh); font-weight: 800; line-height: 1; letter-spacing: -0.05em; padding: 0 0.06em 0.08em; }
+
+        /* Primary buttons turn gold (the nav's Calendar button stays glass) */
+        .season-newyear .btn-light:not(.btn-sm) {
+            background: linear-gradient(90deg, #eeb544, #fbe09a, #eeb544); color: #1d1405;
+            box-shadow: 0 8px 24px -8px rgba(240, 185, 74, 0.6);
+        }
+        .season-newyear .btn-light:not(.btn-sm):hover { box-shadow: 0 10px 28px -6px rgba(240, 185, 74, 0.75); }
+        .season-newyear .progress { background: linear-gradient(90deg, #eeb544, #fbe09a); }
+        .season-newyear .survey-band {
+            background: radial-gradient(80% 120% at 50% 120%, rgba(240, 185, 74, 0.32), transparent 60%), linear-gradient(180deg, #2a1650, #170b30);
+            border-color: rgba(240, 185, 74, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -659,8 +727,14 @@
             <video id="bgVideo" autoplay loop muted playsinline poster="https://i.imgur.com/APGH0Wv.png">
                 <source src="https://i.imgur.com/gaV9VfI.mp4" type="video/mp4">
             </video>
+            <!-- New Year: the year, greeting and countdown (filled in by the New Year script) -->
+            <div class="ny-year" aria-hidden="true"><span class="ny-gold-text" data-ny-year></span></div>
             <div class="wrap">
                 <img class="hero-logo fade-in" src="https://i.imgur.com/p2qZOL5.png" alt="CAB logo">
+                <div class="ny-greeting fade-in">
+                    <span class="ny-heading ny-gold-text" data-ny-heading>Happy New Year</span>
+                    <span class="ny-chip" data-ny-chip></span>
+                </div>
                 <h1 class="split">Canyon Activities <span class="serif">Board</span></h1>
                 <p class="lead fade-in" style="--d:600ms" id="heroBio">Student-run events, markets and moments that make GCU feel like home. Find out what's happening and get involved.</p>
                 <div class="hero-actions fade-in" style="--d:800ms">
@@ -1379,6 +1453,236 @@
             onScroll();
 
         })();
+    </script>
+
+    <!-- New Year: countdown to midnight (Arizona time) and fireworks, Dec 26 through Jan 15.
+         Each page load opens with a short show over the page, then the fireworks move
+         behind the hero text so the page stays easy to read. Never blocks taps. -->
+    <canvas id="fireworksLayer" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none;display:none;"></canvas>
+    <script>
+    (function () {
+        if (window.CAB_SEASON.name !== 'newyear') return;
+
+        // ---------- Words and countdown ----------
+        const YEAR = window.CAB_SEASON.year;
+        const MIDNIGHT = Date.UTC(YEAR, 0, 1, 7);   // 12:00 AM Jan 1 in Arizona (UTC-7, no DST)
+        const DAY = 86400000;
+        const pad = n => String(n).padStart(2, '0');
+        const setText = (sel, text) => document.querySelectorAll(sel).forEach(el => {
+            // Edit the text node in place: replacing it would set off the page's card observer every second
+            if (!el.firstChild) el.textContent = text;
+            else if (el.firstChild.nodeValue !== text) el.firstChild.nodeValue = text;
+        });
+
+        setText('[data-ny-year]', String(YEAR));
+
+        let finale = function () {};    // set below once fireworks are running
+        let wasBefore = Date.now() < MIDNIGHT;
+        function tick() {
+            const left = MIDNIGHT - Date.now();
+            if (left > 0) {
+                const s = Math.ceil(left / 1000);
+                setText('[data-ny-heading]', 'Almost ' + YEAR);
+                setText('[data-ny-chip]', left > DAY
+                    ? Math.ceil(left / DAY) + ' days until ' + YEAR
+                    : pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ' until ' + YEAR);
+                setTimeout(tick, left % 1000 || 1000);
+                return;
+            }
+            setText('[data-ny-heading]', 'Happy New Year');
+            setText('[data-ny-chip]', 'Happy ' + YEAR + '!');
+            if (wasBefore) { wasBefore = false; finale(); }
+        }
+        tick();
+
+        // ---------- Fireworks ----------
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const canvas = document.getElementById('fireworksLayer');
+        const hero = document.querySelector('.hero');
+        const ctx = canvas.getContext('2d');
+        const COLORS = [[247, 215, 126], [255, 244, 214], [255, 122, 162], [167, 139, 250], [96, 200, 255], [255, 158, 74]];
+        const GOLD = COLORS[0];
+        const GRAVITY = 70, OPENING = 9;            // px/s², seconds of show over the page
+        const rand = (a, b) => a + Math.random() * (b - a);
+        const pick = list => list[Math.floor(Math.random() * list.length)];
+
+        let W = 0, H = 0, rockets = [], sparks = [], flashes = [];
+        let clock = 0, last = 0, raf = 0, nextLaunch = 0.3, showUntil = OPENING, inFront = true;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = canvas.clientWidth; H = canvas.clientHeight;    // the page, or the hero
+            canvas.width = W * dpr; canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        const isWide = () => W >= 1000;
+
+        function launch(opts) {
+            // On wide screens, stay to either side of the centred hero text
+            const side = Math.random() < 0.5 ? rand(0.06, 0.27) : rand(0.73, 0.94);
+            const x = (isWide() ? side : rand(0.12, 0.88)) * W;
+            const top = rand(0.1, isWide() ? 0.45 : 0.36) * H;
+            rockets.push(Object.assign({ x, y: H + 10, x0: x + rand(-40, 40), x1: x, top, t: 0, life: rand(0.8, 1.15), color: pick(COLORS) }, opts));
+        }
+
+        function spark(x, y, vx, vy, life, color, extra) {
+            sparks.push(Object.assign({ x, y, vx, vy, life, age: 0, color, drag: 1.5, width: 1.8, tail: 0.09, twinkle: Math.random() < 0.3 }, extra));
+        }
+
+        function burst(r) {
+            flashes.push({ x: r.x1, y: r.top, age: 0, color: r.color });
+            if (r.text) return burstText(r);
+            const size = (Math.min(W, 900) / 900 * 0.45 + 0.55) * Math.min(1, 0.4 + H / 900);    // smaller on phones
+            const n = isWide() ? 90 : 56;
+            const kind = Math.random();
+            if (kind < 0.25) {                                      // willow: long, drooping gold
+                for (let i = 0; i < n; i++) {
+                    const a = rand(0, Math.PI * 2), v = rand(60, 260) * size;
+                    spark(r.x1, r.top, Math.cos(a) * v, Math.sin(a) * v - 30, rand(1.8, 2.8), GOLD, { drag: 1.3, tail: 0.2, width: 1.5 });
+                }
+            } else if (kind < 0.45) {                               // ring with a bright core
+                const tilt = rand(0.35, 1), spin = rand(0, Math.PI), core = pick(COLORS);
+                for (let i = 0; i < n * 0.6; i++) {
+                    const a = i / (n * 0.6) * Math.PI * 2, cx = Math.cos(a) * 270 * size, cy = Math.sin(a) * 270 * size * tilt;
+                    spark(r.x1, r.top, cx * Math.cos(spin) - cy * Math.sin(spin), cx * Math.sin(spin) + cy * Math.cos(spin), rand(1.3, 1.7), r.color);
+                }
+                for (let i = 0; i < n * 0.4; i++) {
+                    const a = rand(0, Math.PI * 2), v = rand(20, 120) * size;
+                    spark(r.x1, r.top, Math.cos(a) * v, Math.sin(a) * v, rand(0.9, 1.4), core);
+                }
+            } else {                                                // full round shell, two colours
+                const second = pick(COLORS);
+                for (let i = 0; i < n; i++) {
+                    const a = rand(0, Math.PI * 2), v = Math.sqrt(Math.random()) * 330 * size;
+                    spark(r.x1, r.top, Math.cos(a) * v, Math.sin(a) * v, rand(1.2, 2), v > 200 * size ? r.color : second);
+                }
+            }
+        }
+
+        // Sparks fly out into the shape of some text, hang there, then fall
+        function burstText(r) {
+            const off = document.createElement('canvas'), fs = Math.min(W * 0.32, 260);
+            off.width = Math.ceil(fs * 2.8); off.height = Math.ceil(fs * 1.1);
+            const o = off.getContext('2d');
+            o.font = '800 ' + fs + 'px Inter, sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
+            o.fillText(r.text, off.width / 2, off.height / 2);
+            const px = o.getImageData(0, 0, off.width, off.height).data, step = Math.max(5, Math.round(fs / 24));
+            for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) {
+                if (px[(y * off.width + x) * 4 + 3] < 128) continue;
+                spark(r.x1, r.top, 0, 0, rand(3, 3.8), Math.random() < 0.75 ? GOLD : COLORS[1],
+                    { tx: r.x1 + x - off.width / 2, ty: r.top + y - off.height / 2, width: Math.max(2, step * 0.45), tail: 0.03 });
+            }
+        }
+
+        const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+
+        function draw(dt) {
+            ctx.clearRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round';
+
+            flashes = flashes.filter(f => (f.age += dt) < 0.45);
+            for (const f of flashes) {
+                const R = 170, g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, R);
+                g.addColorStop(0, rgba(f.color, 0.45 * (1 - f.age / 0.45))); g.addColorStop(1, rgba(f.color, 0));
+                ctx.fillStyle = g; ctx.fillRect(f.x - R, f.y - R, R * 2, R * 2);
+            }
+
+            const going = [];
+            for (const r of rockets) {
+                r.t += dt;
+                const k = Math.min(1, r.t / r.life), e = 1 - (1 - k) * (1 - k);
+                const px = r.x, py = r.y;
+                r.x = r.x0 + (r.x1 - r.x0) * e; r.y = H + 10 + (r.top - H - 10) * e;
+                ctx.strokeStyle = rgba(GOLD, 0.85); ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x + (px - r.x) * 3, r.y + (py - r.y) * 3 + 4); ctx.stroke();
+                if (k >= 1) burst(r); else going.push(r);
+            }
+            rockets = going;
+
+            sparks = sparks.filter(p => (p.age += dt) < p.life);
+            for (const p of sparks) {
+                if (p.tx !== undefined && p.age < p.life * 0.62) {
+                    const ease = 1 - Math.exp(-5 * dt), ox = p.x, oy = p.y;
+                    p.x += (p.tx - p.x) * ease; p.y += (p.ty - p.y) * ease;
+                    p.vx = (p.x - ox) / (dt || 1); p.vy = (p.y - oy) / (dt || 1);
+                } else {
+                    const d = Math.exp(-p.drag * dt);
+                    p.vx *= d; p.vy = p.vy * d + GRAVITY * dt;
+                    p.x += p.vx * dt; p.y += p.vy * dt;
+                }
+                const left = 1 - p.age / p.life;
+                let a = Math.min(1, left * 1.8);
+                if (p.twinkle && left < 0.5) a *= Math.random() < 0.5 ? 0.25 : 1;
+                ctx.strokeStyle = rgba(p.color, a); ctx.lineWidth = p.width;
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * p.tail, p.y - p.vy * p.tail + 0.1); ctx.stroke();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+        }
+
+        // In front: over the whole page. Otherwise: inside the hero, behind its text.
+        function setLayer(front) {
+            if (front === inFront) return;
+            inFront = front;
+            rockets = []; sparks = []; flashes = [];
+            canvas.style.position = front ? 'fixed' : 'absolute';
+            canvas.style.zIndex = front ? 900 : -1;
+            (front ? document.body : hero).appendChild(canvas);
+            resize();
+        }
+        // No launches while the hero is scrolled out of view
+        const skyVisible = () => { const r = hero.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight; };
+
+        function frame(ts) {
+            const dt = Math.min(Math.max(0, ts - last) / 1000, 0.05); last = ts; clock += dt;
+            const showing = clock < showUntil;
+            const empty = !rockets.length && !sparks.length && !flashes.length;
+            if (!showing && inFront && empty) setLayer(false);      // show's over: move into the hero
+            if (clock >= nextLaunch) {
+                if (showing) {
+                    launch();
+                    if (Math.random() < 0.3) launch();
+                    nextLaunch = clock + rand(0.45, 0.95);
+                } else if (!inFront) {
+                    if (skyVisible()) launch();
+                    nextLaunch = clock + rand(2.5, 5);
+                }
+            }
+            draw(dt);
+            raf = 0;
+            if (document.hidden) return;
+            // Nothing on screen: sleep until the next launch instead of redrawing an empty sky
+            if (!showing && !inFront && !rockets.length && !sparks.length && !flashes.length) {
+                const wait = Math.max(0, nextLaunch - clock);
+                sleeper = setTimeout(() => { sleeper = 0; clock += wait; wake(); }, wait * 1000);
+            } else raf = requestAnimationFrame(frame);
+        }
+        let sleeper = 0;
+        function wake() {
+            clearTimeout(sleeper); sleeper = 0;
+            if (raf || document.hidden) return;
+            last = performance.now(); raf = requestAnimationFrame(frame);
+        }
+
+        // Midnight on New Year's Eve with the page open
+        finale = function () {
+            setLayer(true);
+            // Spell the year out in sparks
+            launch({ text: String(YEAR), x0: W / 2, x1: W / 2, top: H * 0.24, life: 0.9, color: GOLD });
+            showUntil = clock + 16; nextLaunch = clock + 1.6;
+            wake();
+        };
+
+        window.addEventListener('resize', resize);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) { cancelAnimationFrame(raf); raf = 0; clearTimeout(sleeper); sleeper = 0; }
+            else wake();
+        });
+        canvas.style.display = 'block';
+        resize();
+        wake();
+    })();
     </script>
 </body>
 </html>
